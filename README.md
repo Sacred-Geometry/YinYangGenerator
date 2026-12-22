@@ -15,14 +15,14 @@ static page.
 
 ## Basic terms: Ear, Lobe, Eye
 
-The symbol is built from three circular measurements, all defined
-relative to the same center point. The Ear radius originates at (0,0), the Lobes are positioned at fixed offsets along the vertical axis (±0.5), and the Eyes are then placed at those exact same points.
+The symbol is built from circles of three sizes, all placed
+from the same center point. The Ear radius originates at (0,0), the Lobes are positioned at fixed offsets along the vertical axis (±0.5), and the Eyes are then placed at those exact same points.
 
 | Term | What it is | Radius |
 |---|---|---|
-| **Ears** | The outermost boundary of the symbol, the two semi-circle halves. | `R` (= 1) |
+| **Ears** | The outer circle of the symbol, as its two semicircles. | `R` (= 1) |
 | **Lobes** | The radii of the two S-curve swirls (the black/white "comma" shapes) | `R / 2` |
-| **Eyes** | The small circle nested at the center of each Lobe | variable, adjustable |
+| **Eyes** | The small circle at the center of each Lobe | variable, adjustable |
 
 ### Fixed vs. variable
 
@@ -75,7 +75,10 @@ other ratios (supports `phi`, `Phi`, `Pi`, `e`, `tau`, `sqrt()`, and arithmetic)
   report the distance between them (expressed as a multiple of `R`), and
   three clicks compute the angle at the middle point along with the ratio
   of the two flanking segments. The panel can be dragged anywhere on
-  screen and cleared between measurements.
+  screen and cleared between measurements. A click or tap takes the nearest
+  point, and the panel's list picks points by name from the keyboard. *x* runs
+  right and *y* runs up from the center O. Clicking three points A, B, C gives the
+  angle at B and the ratio AB ∶ BC.
 
 The same menu also offers **Construction guides (calipers)**, which draws the
 golden-section caliper check on the live symbol at all four corners: center →
@@ -116,7 +119,7 @@ The rim is where the Φ check is read, so its edge pixels are not left to the
 graphics chip's edge smoothing (which draws the circle up to a tenth of a pixel
 small, and by different amounts in different directions). The page paints the
 symbol a little past the rim, then cuts it with a mask whose value at each rim
-pixel is exactly how much of that pixel lies inside the circle; the colour stays
+pixel is exactly how much of that pixel lies inside the circle; the color stays
 what was painted there. The cut is a single image draw, so it is made on every
 frame, still or animating, on the stage and in every export and audit. The
 circle is then the same at every box size, at every moment and on every
@@ -128,7 +131,7 @@ flat view.)
 Each section of the panel tests one layer, so a problem says where it is:
 
 - **Your screen** — **Check my screen** asks Chrome to share this tab, shows a
-  plain test card for a moment (a white disc on a grey box, black around it),
+  plain test card for a moment (a white disc on a gray box, black around it),
   measures a frame of the real screen pixels, and stops sharing. Each captured
   frame is checked before it is used, because Chrome can hand back a picture of
   the tab from before the test card appeared. It reports the symbol's center
@@ -198,7 +201,7 @@ itself, so they are the same either way.
   screen pixel can be addressed exactly; the remaining grid error is shown, and
   is a few hundredths of a pixel at most.
 - The box aims for **610 CSS px** (a Fibonacci number) when the window has room:
-  the even number of screen pixels nearest to it, so the centre falls on a
+  the even number of screen pixels nearest to it, so the center falls on a
   pixel corner. It shrinks to fit otherwise. The panel's "Box on screen" line
   shows the actual size.
 - For a reference that needs no screen at all, export a PNG at 2584 px and
@@ -209,7 +212,7 @@ itself, so they are the same either way.
   tenth of a pixel or so. A PNG export carries the page's exact rim in its
   pixels, so it is the better file to measure. The SVG is the still, flat
   symbol: 3-D views, motion, the Glow and Bevel styles, lightning and the aura
-  are left out, and patterns or images become their main colour.
+  are left out, and patterns or images become their main color.
 - The symbol-to-box area ratio is π⁄(2Φ²) ≈ 0.599991. It is close to ⅗ but not
   equal to it; π is about 0.0015% below 6Φ²⁄5.
 
@@ -242,16 +245,22 @@ of foundational knowledge is what allows tools like this to exist. Golden-Sectio
 ## Working on the code
 
 - **One file.** The whole tool (markup, styles and script) is `index.html`.
-  There is no build step and nothing to install; the only outside request is
-  for the Google Fonts.
+  There is no build step and nothing to install. The page makes no request to
+  any other site: its four typefaces are files in `fonts/` (SIL Open Font
+  License), and system fonts take over if the folder is missing.
 - **Leave the geometry constants alone.** `R`, `SYM_K` and `viewHalf()` define
   the Φ box: the symbol radius is √2⁄Φ (≈ 0.874) of the box half-side, so the
-  half-side is Φ⁄√2 radii and centre → corner is exactly Φ radii. Everything
+  half-side is Φ⁄√2 radii and center → corner is exactly Φ radii. Everything
   else (the stage, exports, overlays, calipers and audits) is drawn from them.
 - **Check a change with Inspect.** Under *The picture the page draws*, every
   corner of the Four-corner Φ test should read 1.618034 and the caliper miss
   0.000 px; every row of *Other display scales* should show a miss of 0.000 px.
   **Check my screen** then measures what actually reaches your screen.
+- **Run the check.** `node tools/smoke.mjs` (Playwright; also runs on GitHub for
+  every push and pull request) opens the page in a browser and tests the Φ box, the
+  measured points, the dialogs, saved designs, the phone layout, and that nothing is
+  requested from another site. `node tools/make-card.mjs` redraws the share card
+  `og-image.png`.
 - **Publishing.** GitHub Pages serves `index.html` from `main` at the live URL
   and rebuilds a few minutes after each change. An update can also be uploaded
   as a `.zip` through **Add file → Upload files**: the *Unpack uploaded update*
@@ -265,3 +274,10 @@ You can also just double-click `index.html` to open it in any modern
 browser — no server, no internet connection, and no install required.
 Everything (rendering, color presets, PNG/JPG export) runs entirely in
 the page.
+
+---
+
+## License
+
+[MIT](LICENSE). The fonts in `fonts/` keep their own SIL Open Font License;
+each license text sits beside its font.
