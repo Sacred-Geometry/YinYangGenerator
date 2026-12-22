@@ -272,3 +272,10 @@ You can also just double-click `index.html` to open it in any modern
 browser — no server, no internet connection, and no install required.
 Everything (rendering, color presets, PNG/JPG export) runs entirely in
 the page.
+
+---
+
+## License
+
+[MIT](LICENSE). The fonts in `fonts/` keep their own SIL Open Font License;
+each license text sits beside its font.
