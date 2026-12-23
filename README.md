@@ -1,5 +1,3 @@
-<img src="favicon.svg" width="72" height="72" alt="">
-
 # Yin Yang Generator
 
 A free, browser-based tool for constructing a yin–yang symbol from precise
